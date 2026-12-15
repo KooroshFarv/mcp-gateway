@@ -34,4 +34,25 @@ function textOf(result: any): String{
 
 console.log(textOf(added))
 console.log(textOf(list))
+
+
+async function safeCall(name:string, args: Record<string,unknown>) {
+    try{
+        const result = await client.callTool({name, arguments: args})
+    if(result.isError){
+        console.log('tool error', textOf(result))
+    } else {
+        console.log('done', textOf(result))
+    }
+    } catch(e) {
+            const message = e instanceof Error ? e.message: String(e)
+            console.log('protocol error', message)
+        } 
+
+    }
+    await safeCall('delete_note', { number: 0 });
+    await safeCall('delete_note', { number: 99 });
+    await safeCall('fly_to_moon', {});
+    await safeCall('list_notes', {});
+
 await client.close()

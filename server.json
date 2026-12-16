@@ -1,0 +1,14 @@
+{
+  "notes": {
+    "command": "npx",
+    "args": ["tsx", "src/server.ts"]
+  },
+  "files": {
+    "command": "npx",
+    "args": ["mcp-server-filesystem", "/Users/kooroshfarvardin/Desktop/projects/mcp-gateway/sandbox"]
+  },
+  "broken": {
+    "command": "npx",
+    "args": ["tsx", "src/does-not-exist.ts"]
+  }
+}

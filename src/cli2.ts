@@ -6,7 +6,7 @@ import { stdin as input, stdout as output } from 'node:process';
 
 type ServerConfig = { command: string, args: string[] }
 
-const config: Record<string, ServerConfig> = JSON.parse(await readFile('server.json', 'utf8'));
+const config: Record<string, ServerConfig> = JSON.parse(await readFile('servers.json', 'utf8'));
 const connections = new Map<string, Client>()
 
 
@@ -101,3 +101,4 @@ for await (const raw of rl) {
 
 rl.close();
 for (const client of connections.values()) await client.close();
+

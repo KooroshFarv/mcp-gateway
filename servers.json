@@ -1,0 +1,13 @@
+{
+  "notes": {
+    "command": "node",
+    "args": ["node_modules/tsx/dist/cli.mjs", "src/server.ts"]
+  },
+  "files": {
+    "command": "node",
+    "args": [
+      "node_modules/@modelcontextprotocol/server-filesystem/dist/index.js",
+      "/Users/kooroshfarvardin/Desktop/projects/mcp-gateway/sandbox"
+    ]
+  }
+}

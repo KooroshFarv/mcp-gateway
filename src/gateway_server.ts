@@ -7,7 +7,7 @@ import { serveStdio } from '@modelcontextprotocol/server/stdio';
 
 
 
-type ServerConfig = { command: string; args: string[]}
+type ServerConfig = { command: string; args: string[]; env?: Record<string, string> };
 const projectRoot = fileURLToPath(new URL('..', import.meta.url))
 
 const config: Record<string, ServerConfig> = JSON.parse( await readFile(`${projectRoot}servers.json`, 'utf8'))
@@ -19,6 +19,7 @@ async function connectOne(name:string, cfg: ServerConfig) {
     await client.connect(new StdioClientTransport({
         command: cfg.command === 'node' ? process.execPath : cfg.command,
         args: cfg.args,
+        env: cfg.env,
         cwd: projectRoot,
     }))
     connections.set(name, client)

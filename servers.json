@@ -9,5 +9,13 @@
       "node_modules/@modelcontextprotocol/server-filesystem/dist/index.js",
       "/Users/kooroshfarvardin/Desktop/projects/mcp-gateway/sandbox"
     ]
+  },
+  "memory": {
+    "command": "node",
+    "args": ["node_modules/@modelcontextprotocol/server-memory/dist/index.js"],
+    "env": {
+    "MEMORY_FILE_PATH": "/Users/kooroshfarvardin/Desktop/projects/mcp-gateway/data/memory.jsonl"
+  }
+
   }
 }

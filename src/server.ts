@@ -16,7 +16,7 @@ serveStdio(() => {
         },
         async({text}) => {
             notes.push(text)
-            return {content: [{type: 'text', text: `Saved. You have ${notes.length} note(S)`}]}
+            return {content: [{type: 'text', text: `Saved. You have ${notes.length} note(s)`}]}
         },
 
     )

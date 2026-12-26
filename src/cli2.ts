@@ -54,7 +54,6 @@ for await (const raw of rl) {
   if (!line) { rl.prompt(); continue; }
   if (line === 'quit' || line === 'q') break;
 
-  // 🆕 list = your Step 4 loop
   if (line === 'list') {
     for (const [serverName, client] of connections) {
       const { tools } = await client.listTools();
@@ -64,7 +63,6 @@ for await (const raw of rl) {
     continue;
   }
 
-  // split "name {json}", same as cli.ts
   const space = line.indexOf(' ');
   const fullName = space === -1 ? line : line.slice(0, space);
   const jsonText = space === -1 ? '{}' : line.slice(space + 1);
@@ -87,7 +85,6 @@ for await (const raw of rl) {
   const serverName = fullName.slice(0, sep);
   const toolName = fullName.slice(sep + 2);     
 
-  // 🆕 find the right server
   const client = connections.get(serverName);
   if (!client) {
     console.log(`unknown server: ${serverName}`);

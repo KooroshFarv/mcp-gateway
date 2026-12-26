@@ -1,0 +1,17 @@
+{
+  "users": {
+    "local": {
+      "allow": ["*"]
+    },
+    "koorosh": {
+      "keyHash": "1a1e98f10d78df3b2165828e2dbf3a17119c98df9d722690dbedea68839d8491",
+      "allow": ["*"],
+      "deny": ["memory__delete_*"]
+    },
+    "intern": {
+      "keyHash": "448e0e8539cfe75eff03e7790de3eeefc990a06f650731ca5437ce5624e3b481",
+      "allow": ["files__read_*", "files__list_*", "notes__list_notes"]
+    }
+  }
+}
+
